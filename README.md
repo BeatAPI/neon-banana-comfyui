@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Neon Banana / Nano Banana 3 ComfyUI Custom Nodes by BeatAPI" width="100%" />
+</p>
+
 # Neon Banana / Nano Banana 3 ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/neon-banana-comfyui/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/neon-banana-comfyui/actions/workflows/ci.yml)
@@ -18,11 +22,11 @@ Run **BeatAPI's Neon Banana / Nano Banana 3 pipeline** (`nano-banana-2.1`) insid
 
 ```mermaid
 flowchart LR
-  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI Neon Banana Custom Node"]
+  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI Neon Banana Custom Nodes"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=nano-banana-2.1"| D["POST /v1/images/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["PNG / JPEG Image URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -30,6 +34,7 @@ flowchart LR
 ## Included Node & Parameters (`BeatAPINeonBananaImageNode`)
 
 Category: **`BeatAPI/Neon Banana`**
+
 
 | Input / Output | Direction | Type | Description |
 | --- | --- | --- | --- |
@@ -67,6 +72,20 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 
 - [`workflows/text-to-image.json`](workflows/text-to-image.json) — Text-to-image node wired directly into ComfyUI `SaveImage`.
 - [`workflows/image-edit.json`](workflows/image-edit.json) — `LoadImage` → BeatAPI reference image editing → `SaveImage` in 2K/4K.
+
+## Production Prompt & Workflow Cookbook (Neon Banana Watchlist · Live NB 2.1 & Pro)
+
+Built for **luminous editorial lighting, product compositing, and Day-0 Neon Banana migration** on top of live `nano-banana-2.1` and `nano-banana-pro`:
+
+### Recipe 1: Specular Glass & Neon Editorial Product Shots
+> *"Macro commercial photography of a translucent cobalt-and-amber glass speaker resting on wet black obsidian, crisp cyan rim lighting and subtle refraction caustics, phase-one medium format sharpness."*
+- Tier: `model: "nano-banana-2.1"`, `resolution: "2K"`, `aspect_ratio: "4:5"` (**$0.018/image**).
+
+### Recipe 2: Multi-Subject Scene Remixing (Up to 14 References)
+- Combine character refs, lighting references, and environment plates in `images: [...]` while instructing exact relighting and color grading changes.
+
+### Recipe 3: Zero-Code Day-0 Model Switch
+- Pin `BEATAPI_MODEL` in your ComfyUI `custom_model_override` widget so the moment a confirmed Neon Banana gateway slug goes live, your pipelines switch immediately without code edits.
 
 ## Why Use BeatAPI for Neon Banana?
 
@@ -113,13 +132,13 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 ## Frequently Asked Questions (FAQ)
 
 ### 1. Is Neon Banana / Nano Banana 3 officially released yet?
-No. Google (Nano Banana / Gemini Image family) has not launched a confirmed public `neon-banana` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node runs today against BeatAPI’s live **`nano-banana-2.1`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
+No. Google (Nano Banana / Gemini Image family) has not launched a confirmed public `neon-banana` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node pack runs today against BeatAPI’s live **`nano-banana-2.1`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
 
 ### 2. How much does it cost to run Neon Banana via BeatAPI?
 Live Nano Banana 2.1 on BeatAPI: 1K $0.016/img · 2K $0.018/img · 4K $0.035/img; Pro: 1K/2K $0.039 · 4K $0.044. There is no monthly seat subscription—you only pay for succeeded output images.
 
 ### 3. How do I switch models when a new Neon Banana model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node). Because BeatAPI normalizes `POST /v1/images/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
+Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node pack). Because BeatAPI normalizes `POST /v1/images/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
 
 ### 4. Does this support multi-image editing and 4K output?
 Yes. Live `nano-banana-2.1` supports text-to-image and multi-image editing with up to **14 reference images** at **1K, 2K, and 4K** in PNG or JPEG format.
