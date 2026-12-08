@@ -1,13 +1,13 @@
 [project]
 name = "neon-banana-comfyui"
-description = "Neon Banana watchlist integration running today on BeatAPI live Nano Banana 2.1 & Pro (1K–4K generation & 14-image editing from $0.016/img)."
+description = "Neon Banana (Nano Banana 3.0 codename) coming soon on BeatAPI (8K, transparent PNG, layered SVG, masks in SDK 3.8.0); runs today on live NB 2.1 & Pro from $0.016/img."
 version = "1.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
 Repository = "https://github.com/BeatAPI/neon-banana-comfyui"
-Homepage = "https://beatapi.io/nano-banana-2-1-api"
+Homepage = "https://beatapi.io/nano-banana-3-api"
 
 [tool.comfy]
 PublisherId = "beatapi"
